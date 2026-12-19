@@ -10,14 +10,16 @@ jobs:
           java-version: '25'
           distribution: 'temurin'
       - run: |
-          ls -la
-          ls -la SmartElevator || true
-          cd SmartElevator
+          if [ -f SmartElevator/gradlew ]; then
+            cd SmartElevator
+          fi
           chmod +x gradlew
-          ./gradlew :fabric-26.3:build --no-daemon --stacktrace
+          ./gradlew :fabric-26.3:build --no-daemon
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: mod-jar
-          path: SmartElevator/fabric-26.3/build/libs/*.jar
+          path: |
+            fabric-26.3/build/libs/*.jar
+            SmartElevator/fabric-26.3/build/libs/*.jar
           if-no-files-found: ignore
