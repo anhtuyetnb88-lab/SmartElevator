@@ -1,0 +1,16 @@
+name: Build SmartElevator
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+      - run: chmod +x gradlew && ./gradlew :fabric-26.3:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod-jar
+          path: fabric-26.3/build/libs/*.jar
