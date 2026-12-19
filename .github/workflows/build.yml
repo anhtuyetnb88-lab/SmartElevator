@@ -5,13 +5,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           java-version: '25'
           distribution: 'temurin'
-      - run: cd SmartElevator && chmod +x gradlew && ./gradlew :fabric-26.3:build --no-daemon
+      - run: |
+          ls -la
+          ls -la SmartElevator || true
+          cd SmartElevator
+          chmod +x gradlew
+          ./gradlew :fabric-26.3:build --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: mod-jar
           path: SmartElevator/fabric-26.3/build/libs/*.jar
-
+          if-no-files-found: ignore
